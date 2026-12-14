@@ -28,3 +28,9 @@ up-redis:
 
 down-redis:
 	cd redis && docker compose down
+
+up-mqtt:
+	cd mqtt && docker compose up -d --build
+
+down-mqtt:
+	cd mqtt && docker compose down
