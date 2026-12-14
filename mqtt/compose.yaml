@@ -1,0 +1,14 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    ports:
+      - "127.0.0.1:1883:1883"
+    configs:
+      - source: mosquitto
+        target: /mosquitto/config/mosquitto.conf
+
+configs:
+  mosquitto:
+    content: |
+      listener 1883
+      allow_anonymous true
