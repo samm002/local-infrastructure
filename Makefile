@@ -1,5 +1,6 @@
 create-local-network:
-	docker network create dev_net 2>/dev/null || true
+	network="$${DEV_NETWORK_NAME:-dev_net}"; \
+	docker network inspect -- "$$network" >/dev/null 2>&1 || docker network create -- "$$network"
 
 up-postgres:
 	cd postgresql && docker compose up -d --build

@@ -11,3 +11,8 @@ services:
     volumes:
       - ./data:/data
     command: server /data --console-address ":9001"
+
+networks:
+  default:
+    external: true
+    name: "${DEV_NETWORK_NAME:-dev_net}"
