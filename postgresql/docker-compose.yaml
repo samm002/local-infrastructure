@@ -4,17 +4,17 @@ services:
     container_name: postgres_local
     restart: always
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: root123
-      POSTGRES_DB: dev
+      POSTGRES_USER: "${POSTGRES_USER:-admin}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-devpassword}"
+      POSTGRES_DB: "${POSTGRES_DB:-dev}"
     ports:
-      - '5439:5432'
+      - "${POSTGRES_PORT:-5439}:5432"
     volumes:
      #  - pg_data:/var/lib/postgresql/data
       - pg_data:/var/lib/postgresql
     networks: [dev_net]
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U admin -d dev']
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 5s
       timeout: 3s
       retries: 30

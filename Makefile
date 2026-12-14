@@ -2,28 +2,28 @@ create-local-network:
 	docker network create dev_net 2>/dev/null || true
 
 up-postgres:
-	docker compose -f ./postgresql/docker-compose.yaml up -d --build
+	cd postgresql && docker compose up -d --build
 
 down-postgres:
-	docker compose -f ./postgresql/docker-compose.yml down
+	cd postgresql && docker compose down
 
 exec-postgres:
-	docker exec -it postgres psql -U postgres
+	cd postgresql && docker compose exec postgres sh -c 'exec psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
 
 up-mongodb:
-	docker compose -f ./mongodb/docker-compose.yml up -d --build
+	cd mongodb && docker compose up -d --build
 
 down-mongodb:
-	docker compose -f ./mongodb/docker-compose.yml down
+	cd mongodb && docker compose down
 
 up-minio:
-	docker compose -f ./minio/docker-compose.yml up -d --build
+	cd minio && docker compose up -d --build
 	
 down-minio:
-	docker compose -f ./minio/docker-compose.yml down
+	cd minio && docker compose down
 
 up-redis:
-	docker compose -f ./redis/docker-compose.yml up -d --build
+	cd redis && docker compose up -d --build
 
 down-redis:
-	docker compose -f ./redis/docker-compose.yml down
+	cd redis && docker compose down
