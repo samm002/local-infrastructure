@@ -1,6 +1,17 @@
 services:
   mosquitto:
     image: eclipse-mosquitto:2.1.4-alpine
+    user: mosquitto
+    environment:
+      MQTT_USERNAME: "${MQTT_USERNAME:-mqtt}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:?Set MQTT_PASSWORD in mqtt/.env}"
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        mosquitto_passwd -b -c /tmp/mosquitto.passwd "$$MQTT_USERNAME" "$$MQTT_PASSWORD"
+        unset MQTT_USERNAME MQTT_PASSWORD
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
     ports:
       - "${MQTT_BIND_ADDRESS:-127.0.0.1}:${MQTT_PORT:-1883}:1883"
     configs:
@@ -11,7 +22,9 @@ configs:
   mosquitto:
     content: |
       listener 1883
-      allow_anonymous true
+      allow_anonymous false
+      global_plugin /usr/lib/mosquitto_password_file.so
+      plugin_opt_password_file /tmp/mosquitto.passwd
 
 networks:
   default:
